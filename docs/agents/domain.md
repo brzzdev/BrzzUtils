@@ -16,8 +16,7 @@ If any of these files don't exist, **proceed silently**. Don't flag their absenc
 /
 ├── GLOSSARY.md
 ├── docs/adr/
-│   ├── 0001-no-composable-architecture-dependency.md
-│   └── 0002-loading-state-never-re-enters-failed.md
+│   └── 0001-no-composable-architecture-dependency.md
 └── Sources/
 ```
 
