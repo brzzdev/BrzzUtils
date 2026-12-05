@@ -2,10 +2,6 @@
 
 Date: 2026-08-02
 
-## Status
-
-Accepted
-
 ## Context
 
 BrzzUtils depended on `swift-composable-architecture` and, through it, resolved
@@ -21,9 +17,9 @@ expensive way to spell `import Dependencies`.
 That became load-bearing when the consuming apps wanted to adopt
 [ComposableArchitecture 2.0](https://github.com/pointfreeco/TCA26).
 
-> **Observed on TCA26 `main`, 2026-08-02.** TCA26 is branch-only and moving; every
-> specific claim about it in this ADR is a snapshot of that day, not a standing fact.
-> Re-check upstream before relying on any of them.
+Every specific claim about TCA26 in this ADR was observed on its `main` on 2026-08-02. TCA26 is
+branch-only and moving, so each is a snapshot of that day, not a standing fact: re-check
+upstream before relying on any of them.
 
 As of that date TCA26 has no tags or releases — only `main` — and it pulls three further
 branch dependencies of its own (swift-case-paths `26`, swift-clocks `clocks-2`,
