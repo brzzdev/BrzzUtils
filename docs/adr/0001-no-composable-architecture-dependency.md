@@ -2,10 +2,6 @@
 
 Date: 2026-08-02
 
-## Status
-
-Accepted
-
 ## Context
 
 BrzzUtils depended on `swift-composable-architecture` and, through it, resolved
