@@ -17,7 +17,7 @@ expensive way to spell `import Dependencies`.
 That became load-bearing when the consuming apps wanted to adopt
 [ComposableArchitecture 2.0](https://github.com/pointfreeco/TCA26).
 
-Every specific claim about TCA26 in this ADR was observed on its `main` on 2026-08-02. It is
+Every specific claim about TCA26 in this ADR was observed on its `main` on 2026-08-02. TCA26 is
 branch-only and moving, so each is a snapshot of that day, not a standing fact: re-check
 upstream before relying on any of them.
 
