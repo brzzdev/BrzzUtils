@@ -29,56 +29,40 @@ build-ios: (build-for "generic/platform=iOS")
 build-release: (build-for "platform=macOS" "-configuration" "Release" "-derivedDataPath" release_derived_data)
     @echo {{ quote(release_products) }}
 
-# Fetched rather than vendored, but at most once a day: this is a dependency of
-# `format-staged`, which the pre-commit hook runs on every commit, so an
-# unconditional fetch would put GitHub on the commit path.
-#
-# `-f` is load-bearing. Without it curl exits 0 on a 404 and writes the error body
-# into the config file, and swiftformat then reformats the whole tree against
-# `404: Not Found` from inside the pre-commit hook — silently, since the hook
-# stays green. Verified.
+# Fetched every run, so format always reads the Configs revision lint does.
 [private]
 fetch-swiftformat-config:
     #!/usr/bin/env bash
     set -euo pipefail
 
-    # Fresh enough: nothing to do. `find -mmin` is a single stat on one file.
-    if [ -n "$(find {{ swiftformat_base }} -mmin -1440 2>/dev/null)" ]; then
-        exit 0
-    fi
-
-    # Per-invocation, because the cache path is shared by every clone and worktree
-    # of this repo. Given a single hardcoded temp name instead, two concurrent hooks
-    # write the same file, the first `mv` hands the half-written result over as the
-    # live config, and the second `mv` then fails on a name that is already gone.
-    # The trap covers every exit below, so no temp file outlives the recipe.
-    #
-    # `mv` carries the temp file's mode across, so the cache lands 0600 rather than
-    # the 0644 `curl -o` gave it under the default umask. That is the right way
-    # round for a per-user cache sitting in a world-writable directory.
+    # Per-invocation, so concurrent hooks never hand each other a half-written
+    # config, and the rename below is atomic on the same filesystem.
     tmp="$(mktemp {{ swiftformat_base }}.XXXXXX)"
     trap 'rm -f "$tmp"' EXIT
 
-    if curl -sfL --retry 2 --max-time 10 {{ swiftformat_url }} -o "$tmp"; then
-        # Same filesystem, so this is an atomic rename: a concurrent reader sees the
-        # old config or the new one, never a partial write.
+    if curl -fsSL --retry 1 --max-time 5 -o "$tmp" {{ swiftformat_url }}; then
         mv "$tmp" {{ swiftformat_base }}
         exit 0
+    else
+        status=$?
     fi
 
-    # Offline, or the config moved. A stale copy still formats correctly enough to
-    # commit against; no copy at all cannot, so that is the one hard failure.
+    # curl's exit statuses for a network failure: an unresolved proxy or host, a
+    # refused, timed-out, or dropped connection, and a failed TLS handshake.
+    case "$status" in
+    5 | 6 | 7 | 28 | 35 | 52 | 55 | 56) ;;
+    *)
+        echo "error: fetching {{ swiftformat_url }} failed with curl exit $status." >&2
+        exit 1
+        ;;
+    esac
+
     if [ ! -f {{ swiftformat_base }} ]; then
-        echo "cannot reach {{ swiftformat_url }} and no cached config at {{ swiftformat_base }}." >&2
+        echo "error: cannot reach {{ swiftformat_url }} and no cached config at {{ swiftformat_base }}." >&2
         exit 1
     fi
 
-    # The mtime records the last *attempt*, not when the contents arrived. Without
-    # this a failed refresh leaves the stale copy stale, so every commit from here
-    # on reaches the curl above and an offline one pays the timeout each time —
-    # exactly what the daily cache exists to prevent. Nothing reads this mtime but
-    # the staleness test at the top.
-    touch {{ swiftformat_base }}
+    echo "warning: cannot reach {{ swiftformat_url }}; formatting with the cached config at {{ swiftformat_base }}, which may be stale." >&2
 
 # Format Swift sources
 format: fetch-swiftformat-config
