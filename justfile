@@ -47,10 +47,11 @@ fetch-swiftformat-config:
         status=$?
     fi
 
-    # curl's exit statuses for a network failure: an unresolved proxy or host, a
-    # refused, timed-out, or dropped connection, and a failed TLS handshake.
+    # curl's exit statuses for a network failure: an unresolved proxy or host; a
+    # refused, timed-out, or dropped connection or transfer; and a failed TLS
+    # handshake or certificate check, as a captive portal gives.
     case "$status" in
-    5 | 6 | 7 | 28 | 35 | 52 | 55 | 56) ;;
+    5 | 6 | 7 | 16 | 18 | 28 | 35 | 52 | 55 | 56 | 60 | 92) ;;
     *)
         echo "error: fetching {{ swiftformat_url }} failed with curl exit $status." >&2
         exit 1
