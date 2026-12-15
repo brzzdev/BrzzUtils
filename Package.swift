@@ -24,7 +24,7 @@ private let IdentifiedCollections = Target.Dependency.product(
 
 private let IssueReporting = Target.Dependency.product(
 	name: "IssueReporting",
-	package: "xctest-dynamic-overlay",
+	package: "swift-issue-reporting",
 )
 
 private let SnapshotTesting = Target.Dependency.product(
@@ -69,19 +69,16 @@ let package = Package(
 			from: "1.1.1",
 		),
 		.package(
+			url: "https://github.com/pointfreeco/swift-issue-reporting",
+			from: "2.1.2",
+		),
+		.package(
 			url: "https://github.com/pointfreeco/swift-snapshot-testing",
 			from: "1.19.7",
 		),
 		.package(
 			url: "https://github.com/pointfreeco/swift-tagged",
 			from: "0.10.0",
-		),
-		.package(
-			// `swift-dependencies` 1.16.0 still uses this identity. Depending on
-			// `swift-issue-reporting` directly would load both packages and give the
-			// graph duplicate `IssueReporting` targets until the 1.12 shim is tagged.
-			url: "https://github.com/pointfreeco/xctest-dynamic-overlay",
-			from: "1.13.1",
 		),
 	],
 	targets: [
