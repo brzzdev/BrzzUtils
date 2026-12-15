@@ -69,16 +69,16 @@ let package = Package(
 			from: "1.1.1",
 		),
 		.package(
+			url: "https://github.com/pointfreeco/swift-issue-reporting",
+			from: "2.1.2",
+		),
+		.package(
 			url: "https://github.com/pointfreeco/swift-snapshot-testing",
 			from: "1.19.7",
 		),
 		.package(
 			url: "https://github.com/pointfreeco/swift-tagged",
 			from: "0.10.0",
-		),
-		.package(
-			url: "https://github.com/pointfreeco/swift-issue-reporting",
-			from: "2.1.2",
 		),
 	],
 	targets: [
