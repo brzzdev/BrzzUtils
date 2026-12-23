@@ -1,5 +1,5 @@
 [tools]
-just = "1.59.0"
+just = "1.60.0"
 "npm:git-format-staged" = "latest"
 "spm:kiliankoe/swift-outdated" = "latest"
 swiftformat = "latest"
