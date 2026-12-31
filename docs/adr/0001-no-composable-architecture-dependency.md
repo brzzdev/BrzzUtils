@@ -16,8 +16,8 @@ That became load-bearing when the consuming apps wanted to adopt
 [ComposableArchitecture 2.0](https://github.com/pointfreeco/TCA26).
 
 TCA26 has no tagged release, and SwiftPM doesn't let a version-resolved package depend on a
-branch, so depending on it would force every app to pin BrzzUtils by branch too, ending its
-stable tags.
+branch, so depending on it would force every app to pin BrzzUtils by branch or revision too,
+ending its stable tags.
 
 ## Decision
 
